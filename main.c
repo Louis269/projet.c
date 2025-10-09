@@ -2,7 +2,8 @@
 #include <stdlib.h>
 #include <stdbool.h>
 
-
-int main(){
-
-}
+typedef struct{
+    int cx;
+    int cy;
+    int r;
+}circle;
