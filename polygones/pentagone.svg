@@ -1,0 +1,22 @@
+<svg width='100%' height='100%' xmlns='http://www.w3.org/2000/svg'>
+<polygon id='pentagon' points="100,10 190,60 160,180 40,180 10,60 " style="fill:green;stroke:black;stroke-width:2" />
+<script><![CDATA[
+const pent = document.getElementById('pentagon');
+let drag=false, dx=0, dy=0;
+pent.onclick=()=>{pent.setAttribute('fill', pent.getAttribute('fill')==='green'?'red':'green');};
+pent.onmousedown=e=>{drag=true; dx=e.clientX; dy=e.clientY;};
+window.onmouseup=()=>drag=false;
+window.onmousemove=e=>{
+ if(drag){
+  let moveX=e.clientX-dx, moveY=e.clientY-dy;
+  dx=e.clientX; dy=e.clientY;
+  let pts=pent.getAttribute('points').trim().split(' ');
+  for(let i=0;i<pts.length;i++){
+   let [px,py]=pts[i].split(',').map(Number);
+   pts[i]=(px+moveX)+','+(py+moveY);
+  }
+  pent.setAttribute('points', pts.join(' '));
+ }
+}
+]]></script>
+</svg>
